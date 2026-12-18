@@ -34,7 +34,13 @@ class MainWindow(Adw.ApplicationWindow):
         # --- сайдбар ---
         side_tv = Adw.ToolbarView()
         hb = Adw.HeaderBar()
-        hb.set_title_widget(Adw.WindowTitle(title="LinkTamer", description="маршрутизатор ссылок"))
+        title = Adw.WindowTitle()
+        title.set_title("LinkTamer")
+        try:  # свойство subtitle появилось в libadwaita 1.4; описание — не конструкторный параметр
+            title.set_property("subtitle", "маршрутизатор ссылок")
+        except TypeError:
+            pass
+        hb.set_title_widget(title)
         hb.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic",
                                    menu_model=app.menu, tooltip_text="Меню"))
         side_tv.add_top_bar(hb)

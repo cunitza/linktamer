@@ -18,8 +18,12 @@ class RulesPage:
 
         self.widget = Adw.ToolbarView()
         hb = Adw.HeaderBar()
-        hb.set_title_widget(Adw.WindowTitle(title="Правила",
-                                            description="сверху вниз · первое совпадение"))
+        wt = Adw.WindowTitle(title="Правила")
+        try:
+            wt.set_property("subtitle", "сверху вниз · первое совпадение")
+        except TypeError:
+            pass
+        hb.set_title_widget(wt)
         add = Gtk.Button(icon_name="list-add-symbolic", tooltip_text="Новое правило")
         add.connect("clicked", lambda *_: self.edit(None))
         hb.pack_start(add)
