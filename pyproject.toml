@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linktamer"
+version = "1.0.0"
+description = "Умный маршрутизатор ссылок для Linux (аналог Browser Tamer)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# PyGObject/GTK ставятся системно: sudo pacman -S python-gobject gtk4 libadwaita
+dependencies = []
+
+[project.scripts]
+linktamer = "linktamer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["linktamer*"]
+
+[tool.setuptools.package-data]
+linktamer = ["data/style.css", "data/icons/hicolor/scalable/apps/*.svg"]
