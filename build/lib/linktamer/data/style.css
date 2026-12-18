@@ -1,0 +1,10 @@
+.shortcut-badge {
+  background: alpha(currentColor, 0.08);
+  border-radius: 9px;
+  padding: 2px 9px;
+  font-weight: 600;
+}
+
+.monospace {
+  font-family: monospace;
+}

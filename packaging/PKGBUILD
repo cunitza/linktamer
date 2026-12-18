@@ -1,0 +1,28 @@
+# Сборка из локального чекаута: cd packaging && makepkg -si
+pkgname=linktamer
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Умный маршрутизатор ссылок: выбирает браузер по правилам (аналог Browser Tamer)"
+arch=(any)
+url="https://github.com/yourname/linktamer"
+license=(MIT)
+depends=(python python-gobject gtk4 libadwaita xdg-utils)
+makedepends=(python-build python-installer python-setuptools python-wheel)
+install=linktamer.install
+source=()
+options=(!debug)
+
+build() {
+  cd "$startdir/.."
+  python -m build --wheel --no-isolation --outdir "$srcdir/dist"
+}
+
+package() {
+  python -m installer --destdir="$pkgdir" "$srcdir"/dist/*.whl
+  cd "$startdir/.."
+  install -Dm644 assets/dev.linktamer.desktop \
+    "$pkgdir/usr/share/applications/dev.linktamer.desktop"
+  install -Dm644 linktamer/data/icons/hicolor/scalable/apps/dev.linktamer.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/dev.linktamer.svg"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

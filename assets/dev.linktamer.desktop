@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=LinkTamer
+GenericName=Маршрутизатор ссылок
+Comment=Открывает каждую ссылку в нужном браузере
+Exec=linktamer open %u
+TryExec=linktamer
+Icon=dev.linktamer
+Terminal=false
+Categories=Network;Settings;
+Keywords=browser;router;links;браузер;ссылки;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
