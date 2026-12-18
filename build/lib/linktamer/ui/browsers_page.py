@@ -41,7 +41,11 @@ class BrowsersPage:
         for g in self._groups:
             self.prefs.remove(g)
         self._groups = []
-        self.title.set_description(f"Найдено: {len(self.win.browsers)}")
+        # У Adw.WindowTitle свойство называется subtitle, а не description
+        try:
+            self.title.set_subtitle(f"Найдено: {len(self.win.browsers)}")
+        except Exception:
+            pass
         if not self.win.browsers:
             g = Adw.PreferencesGroup()
             g.add(Adw.ActionRow(title="Ничего не найдено",
