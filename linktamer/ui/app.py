@@ -131,7 +131,7 @@ class App(Adw.Application):
             application_name="LinkTamer", application_icon=APP_ICON,
             version=cfgmod.VERSION, developer_name="LinkTamer contributors",
             comments="Аналог Browser Tamer для Linux: открывает каждую ссылку в нужном браузере.",
-            website="https://github.com/yourname/linktamer",
+            website="https://github.com/cunitza/linktamer",
             license_type=Gtk.License.MIT_X11,
             developers=["LinkTamer contributors"],
         )

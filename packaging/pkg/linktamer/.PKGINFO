@@ -5,7 +5,7 @@ pkgbase = linktamer
 xdata = pkgtype=pkg
 pkgver = 1.0.1-1
 pkgdesc = Умный маршрутизатор ссылок: выбирает браузер по правилам (аналог Browser Tamer)
-url = https://github.com/yourname/linktamer
+url = https://github.com/cunitza/linktamer
 builddate = 1797609715
 packager = Unknown Packager
 size = 440834
